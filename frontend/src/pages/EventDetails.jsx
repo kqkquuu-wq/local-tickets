@@ -9,7 +9,7 @@ import { Calendar, MapPin, ArrowLeft, Ticket, Users, Heart } from 'lucide-react'
 export default function EventDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { user, token } = useAuth(); // Достаем токен из контекста
+  const { user, token } = useAuth(); 
 
   const [event, setEvent] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -39,7 +39,7 @@ export default function EventDetails() {
   // 2-й useEffect: Проверка, добавлено ли событие в избранное
   useEffect(() => {
     if (user && event && token) {
-      fetch(`http://127.0.0.1:8000/api/favorites/check/${event.id}`, {
+      fetch(`/api/favorites/check/${event.id}`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       .then(res => {
@@ -66,7 +66,7 @@ export default function EventDetails() {
     if (!user) return navigate('/login');
     
     try {
-      const res = await fetch(`http://127.0.0.1:8000/api/favorites/${event.id}`, {
+      const res = await fetch(`/api/favorites/${event.id}`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` }
       });

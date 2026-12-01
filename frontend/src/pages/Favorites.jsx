@@ -16,7 +16,7 @@ export default function Favorites() {
       navigate('/login');
       return;
     }
-    fetch('http://127.0.0.1:8000/api/favorites', {
+    fetch('/api/favorites', {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(res => {

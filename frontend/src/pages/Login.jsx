@@ -27,7 +27,7 @@ export default function Login() {
         // Вход
         const data = await loginUser(formData.email, formData.password);
         // Получаем данные пользователя по токену
-        const userResponse = await fetch('http://127.0.0.1:8000/api/users/me', {
+        const userResponse = await fetch('/api/users/me', {
           headers: { Authorization: `Bearer ${data.access_token}` }
         });
         const userData = await userResponse.json();
@@ -39,7 +39,7 @@ export default function Login() {
         await registerUser(formData);
         // После успешной регистрации автоматически логинимся
         const data = await loginUser(formData.email, formData.password);
-        const userResponse = await fetch('http://127.0.0.1:8000/api/users/me', {
+        const userResponse = await fetch('/api/users/me', {
           headers: { Authorization: `Bearer ${data.access_token}` }
         });
         const userData = await userResponse.json();

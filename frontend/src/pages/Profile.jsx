@@ -14,9 +14,9 @@ export default function Profile() {
     setTickets(savedTickets);
   }, []);
 
-  // Функция для очистки истории (для тестов)
+  // Функция для очистки истории
   const clearTickets = () => {
-    if (window.confirm("Вы уверены, что хотите удалить все купленные билеты? (Это только для теста)")) {
+    if (window.confirm("Вы уверены, что хотите удалить все купленные билеты?")) {
       localStorage.removeItem('myTickets');
       setTickets([]);
     }
@@ -31,9 +31,9 @@ export default function Profile() {
         </div>
         {tickets.length > 0 && (
           <button onClick={clearTickets} className="text-sm text-red-500 hover:text-red-700 hover:underline">
-            Очистить историю (тест)
+            Очистить историю 
           </button>
-        )}
+          )}
       </div>
 
       {tickets.length === 0 ? (

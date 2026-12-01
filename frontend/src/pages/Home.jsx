@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
 import { fetchEvents } from '../api/eventsApi';
-import { useAuth } from '../context/AuthContext'; // Импортируем контекст
+import { useAuth } from '../context/AuthContext'; 
 import EventCard from '../components/EventCard';
 import Loader from '../components/ui/Loader';
 import ErrorMessage from '../components/ui/ErrorMessage';
 import EmptyState from '../components/ui/EmptyState';
-import { Star } from 'lucide-react'; // Иконка для рекомендаций
+import { Star } from 'lucide-react'; 
 
 export default function Home() {
   const [events, setEvents] = useState([]);
@@ -35,10 +35,10 @@ export default function Home() {
     loadEvents();
   }, []);
 
-  // 2. Загрузка рекомендаций (только если пользователь авторизован)
+  // 2. Загрузка рекомендаций
   useEffect(() => {
     if (user && token) {
-      fetch('http://127.0.0.1:8000/api/recommendations', {
+      fetch('/api/recommendations', {
         headers: { Authorization: `Bearer ${token}` }
       })
       .then(res => res.json())
